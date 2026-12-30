@@ -2,7 +2,7 @@
 
 [Model Context Protocol](https://modelcontextprotocol.io) server for [RozbijBank](https://rozbijbank.pl) — Poland's bank comparison platform.
 
-Gives AI assistants real-time access to Polish bank accounts, savings, deposits, credit cards, currency accounts, promotions, referral codes, and financial calculators.
+Gives AI assistants real-time access to Polish bank accounts, savings, deposits, promotions, referral codes, and financial calculators.
 
 **Server URL:** `https://mcp.rozbijbank.pl/`
 
@@ -26,15 +26,13 @@ Add to your MCP client configuration:
 
 | Client | How to connect |
 |--------|---------------|
-| **Claude Desktop** | Settings → Developer → Edit Config → add the JSON above to `claude_desktop_config.json` |
+| **Claude** (web, desktop, mobile) | On claude.ai: Customize → Connectors → Add → Add custom connector → paste URL |
+| **ChatGPT** (web) | Plugins → + → Add custom MCP server → paste URL, choose "No authentication" (availability depends on your plan) |
 | **Cursor** | Add to `.cursor/mcp.json` — same JSON format as above |
-| **Claude.ai** | Settings → Integrations → Add MCP Server → paste URL |
 | **VS Code (Copilot)** | Add to `.vscode/mcp.json` with `"type": "http"` and `"url"` fields |
 | **Claude Code** | `claude mcp add rozbijbank --transport http https://mcp.rozbijbank.pl/` |
-| **Windsurf** | Windsurf Settings → MCP → Add Server → paste URL |
-| **ChatGPT Desktop** | Settings → Tools → Add MCP Server → paste URL |
 
-## Available Tools (13)
+## Available Tools (10)
 
 ### Bank Offers
 
@@ -44,8 +42,6 @@ Add to your MCP client configuration:
 | `SearchSavingsAccounts` | Compare savings accounts — interest rates, conditions | `bankName`, `minInterestRate`, `noCheckingRequired`, `sortBy`, `limit` |
 | `SearchDeposits` | Compare deposits — rates by amount, period, currency | `bankName`, `currency`, `period`, `minInterestRate`, `sortBy`, `limit` |
 | `SearchBusinessAccounts` | Compare business accounts for JDG and companies | `bankName`, `customerType`, `minScore`, `sortBy`, `limit` |
-| `SearchCreditCards` | Compare credit cards — fees, RRSO, grace period, rewards, moneyback | `bankName`, `onlyFree`, `minGracePeriodDays`, `minScore`, `sortBy`, `limit` |
-| `SearchCurrencyAccounts` | Compare foreign currency accounts — currencies, fees, exchange spread | `bankName`, `currency`, `onlyFree`, `onlyMultiCurrencyCard`, `minScore`, `sortBy`, `limit` |
 
 ### Promotions
 
@@ -64,7 +60,6 @@ Product types: `personalAccount`, `savingsAccount`, `deposit`, `businessAccount`
 | `GetReferralCode` | Get a referral/invitation code for a bank |
 | `GetBlogArticles` | Published financial guides and articles |
 | `CalculateDepositInterest` | Calculate net interest after Belka tax (19%) |
-| `GetTodayDate` | Today's date in the Europe/Warsaw timezone — for promotion deadlines |
 
 ## Example Prompts
 
@@ -74,7 +69,6 @@ Product types: `personalAccount`, `savingsAccount`, `deposit`, `businessAccount`
 - "Calculate interest on a 50,000 PLN deposit at 6% for 12 months"
 - "Get a referral code for mBank"
 - "What are the best business accounts for sole proprietorship?"
-- "Are there any promotions with cashback for credit cards?"
 
 ## Tech Stack
 
@@ -88,7 +82,6 @@ Product types: `personalAccount`, `savingsAccount`, `deposit`, `businessAccount`
 - **Website:** [rozbijbank.pl](https://rozbijbank.pl)
 - **MCP Server:** [mcp.rozbijbank.pl](https://mcp.rozbijbank.pl/)
 - **Blog:** [rozbijbank.pl/blog](https://rozbijbank.pl/blog)
-- **Smithery:** [https://smithery.ai/servers/rozbijbank/rozbijbank](https://smithery.ai/servers/rozbijbank/rozbijbank)
 
 ## License
 
